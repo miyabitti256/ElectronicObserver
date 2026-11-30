@@ -27,17 +27,15 @@ namespace ElectronicObserver.Utility
 		public static string VersionJapanese => SoftwareNameJapanese + "四七型改";
 
 		/// <summary>
-		/// バージョン(英語) - 本家ベースのバージョン
-		/// 本家との upstream 同期でコンフリクトしないよう、このプロパティと UpdateTime は本家の定義を維持します。
+		/// バージョン(英語)
 		/// </summary>
-		public static string VersionEnglish => "4.7.1 20261026";
-
+		public static string VersionEnglish => "4.7.1 20261128";
+		
 		/// <summary>
-		/// 更新日時 - 本家ベースの更新日時
+		/// 更新日時
 		/// </summary>
-		public static DateTime UpdateTime => DateTimeHelper.CSVStringToTime("2026/10/26 06:00:00");
-
-
+		public static DateTime UpdateTime => DateTimeHelper.CSVStringToTime("2026/11/28 00:00:00");
+		
 		private static System.Net.WebClient client;
 		private static readonly Uri uri = new("https://raw.githubusercontent.com/dais-k/ElectronicObserver/develop/ElectronicObserver/version.txt");
 
@@ -177,7 +175,7 @@ namespace ElectronicObserver.Utility
 		/// <summary>
 		/// フォーク版の組み込み既定バージョン
 		/// </summary>
-		public const string DefaultForkVersion = "4.7.8-20261123";
+		public const string DefaultForkVersion = "4.7.9-20261130";
 
 		/// <summary>
 		/// インストール済みバージョン
