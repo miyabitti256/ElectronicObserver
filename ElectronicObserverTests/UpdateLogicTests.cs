@@ -228,6 +228,15 @@ namespace ElectronicObserverTests
 		}
 
 		[Fact]
+		public void CompareVersions_ComparesNumericVersionBeforeDateSuffix()
+		{
+			Assert.True(ReleaseVersion.CompareVersions("4.7.11-20261219", "4.7.10-20261219") > 0);
+			Assert.True(ReleaseVersion.CompareVersions("4.7.10-20261219", "4.7.10-20261219") == 0);
+			Assert.True(ReleaseVersion.CompareVersions("4.7.9-20261219", "4.7.10-20261219") < 0);
+			Assert.True(ReleaseVersion.CompareVersions("v4.8.0-20261219", "4.7.10-20261219") > 0);
+		}
+
+		[Fact]
 		public void ReleaseInfo_ParsesPublishedAtFromIso8601()
 		{
 			var release = new ReleaseInfo { TagName = "v4.7.1-20261016", PublishedAtRaw = "2026-10-16T12:34:56Z" };
