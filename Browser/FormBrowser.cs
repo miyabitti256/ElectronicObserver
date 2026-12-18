@@ -100,11 +100,13 @@ namespace Browser
 							}}
 
 							#game_frame {{
-								--game-frame-width: 1200px;
-								--game-frame-height: 720px;
-								position: fixed;
-								top: 0;
-								left: 0;
+								--game-frame-width: 1200px !important;
+								--game-frame-height: 720px !important;
+								position: fixed !important;
+								top: 0 !important;
+								left: 0 !important;
+								width: 1200px !important;
+								height: 720px !important;
 							}}
 						`;
 						return true;
@@ -697,8 +699,10 @@ namespace Browser
 				var uri = new Uri(frame.Url);
 
 				// KanColle のゲームフレームは必ず /gadgets/ifr で始まる
-				return uri.Host.Contains("osapi.dmm.com") &&
-					   uri.AbsolutePath.StartsWith("/gadgets/ifr");
+				// 2026/12 以降、DMM のゲームフレームは osapi.dmm.com から osapi.games.dmm.com に変更された
+				return (uri.Host.Equals("osapi.dmm.com", StringComparison.OrdinalIgnoreCase) ||
+						uri.Host.Equals("osapi.games.dmm.com", StringComparison.OrdinalIgnoreCase)) &&
+					   uri.AbsolutePath.StartsWith("/gadgets/ifr", StringComparison.OrdinalIgnoreCase);
 			}
 			catch
 			{
