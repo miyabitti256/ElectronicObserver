@@ -175,7 +175,7 @@ namespace ElectronicObserver.Utility
 		/// <summary>
 		/// フォーク版の組み込み既定バージョン
 		/// </summary>
-		public const string DefaultForkVersion = "4.7.10-20261219";
+		public const string DefaultForkVersion = "4.7.11-20261219";
 
 		/// <summary>
 		/// インストール済みバージョン
