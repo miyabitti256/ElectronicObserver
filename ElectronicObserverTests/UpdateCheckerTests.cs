@@ -49,6 +49,50 @@ namespace ElectronicObserverTests
 		}
 
 		[Fact]
+		public void Evaluate_ReportsUpdateAvailableWhenSameDateButNewerVersion()
+		{
+			UpdateCheckResult result = UpdateChecker.Evaluate(
+				CreateRelease("v4.7.11-20261219"),
+				new DateTime(2026, 12, 19),
+				"4.7.10-20261219");
+
+			Assert.Equal(UpdateCheckStatus.UpdateAvailable, result.Status);
+			Assert.Equal("4.7.11-20261219", result.LatestVersion);
+		}
+
+		[Fact]
+		public void Evaluate_ReportsUpToDateForSameDateAndSameVersion()
+		{
+			UpdateCheckResult result = UpdateChecker.Evaluate(
+				CreateRelease("v4.7.11-20261219"),
+				new DateTime(2026, 12, 19),
+				"4.7.11-20261219");
+
+			Assert.Equal(UpdateCheckStatus.UpToDate, result.Status);
+		}
+
+		[Fact]
+		public void Evaluate_ReportsUpToDateForSameDateAndOlderReleaseVersion()
+		{
+			UpdateCheckResult result = UpdateChecker.Evaluate(
+				CreateRelease("v4.7.10-20261219"),
+				new DateTime(2026, 12, 19),
+				"4.7.11-20261219");
+
+			Assert.Equal(UpdateCheckStatus.UpToDate, result.Status);
+		}
+
+		[Fact]
+		public async Task CheckAsync_PassesInstalledVersionForSameDateComparison()
+		{
+			var source = new StubReleaseSource(CreateRelease("v4.7.11-20261219"));
+
+			UpdateCheckResult result = await UpdateChecker.CheckAsync(source, new DateTime(2026, 12, 19), "4.7.10-20261219");
+
+			Assert.Equal(UpdateCheckStatus.UpdateAvailable, result.Status);
+		}
+
+		[Fact]
 		public void Evaluate_UsesPublishedAtWhenTagHasNoDate()
 		{
 			UpdateCheckResult result = UpdateChecker.Evaluate(CreateRelease("v4.7.2", "2026-10-16T00:00:00Z"), new DateTime(2026, 10, 4));
