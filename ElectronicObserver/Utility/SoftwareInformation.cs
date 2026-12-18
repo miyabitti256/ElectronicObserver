@@ -29,12 +29,12 @@ namespace ElectronicObserver.Utility
 		/// <summary>
 		/// バージョン(英語)
 		/// </summary>
-		public static string VersionEnglish => "4.7.1 20261128";
+		public static string VersionEnglish => "4.7.1 20261207";
 		
 		/// <summary>
 		/// 更新日時
 		/// </summary>
-		public static DateTime UpdateTime => DateTimeHelper.CSVStringToTime("2026/11/28 00:00:00");
+		public static DateTime UpdateTime => DateTimeHelper.CSVStringToTime("2026/12/07 00:00:00");
 		
 		private static System.Net.WebClient client;
 		private static readonly Uri uri = new("https://raw.githubusercontent.com/dais-k/ElectronicObserver/develop/ElectronicObserver/version.txt");
@@ -175,7 +175,7 @@ namespace ElectronicObserver.Utility
 		/// <summary>
 		/// フォーク版の組み込み既定バージョン
 		/// </summary>
-		public const string DefaultForkVersion = "4.7.9-20261130";
+		public const string DefaultForkVersion = "4.7.10-20261219";
 
 		/// <summary>
 		/// インストール済みバージョン
