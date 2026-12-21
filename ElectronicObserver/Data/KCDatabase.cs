@@ -177,13 +177,13 @@ namespace ElectronicObserver.Data
 		/// destroyitem2 用の直前の装備データ
 		/// </summary>
 		public Dictionary<int, EquipmentData> EquipmentSnapshotForDestroy { get; private set; }
-
 		public void UpdateEquipmentSnapshotForDestroy()
 		{
 			EquipmentSnapshotForDestroy =
 				Equipments.ToDictionary(pair => pair.Key, pair => pair.Value);
 		}
-        private KCDatabase()
+		
+		private KCDatabase()
 		{
 
 			MasterShips = new IDDictionary<ShipDataMaster>();
@@ -216,7 +216,7 @@ namespace ElectronicObserver.Data
 			Destination = new DestinationDataService();
 			Destination.Initialize();
 			EquipmentSnapshotForDestroy = new Dictionary<int, EquipmentData>();
-        }
+		}
 
 
 		public void Load()
